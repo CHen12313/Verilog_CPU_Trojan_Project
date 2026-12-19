@@ -67,20 +67,22 @@ Fill the shared Excel row with:
 - code and datasets: none from the papers, and the CPU from the gist;
 - tools, the plan in this section, and Level 2.
 
-### Step 1: Clean system with a privilege model (owner TBD, shared)
-**Proposed** spec. Write it in `clean/cpu_supervisor.v`, copied from `top.v`, keeping the existing FSM flow and adding states and signals only:
-- a `supervisor_mode` register in `control_unit` (or `data_path`), set to 1 on reset;
-- new opcodes, values to be agreed:
-  - `USR` (e.g. 0x30): clear `supervisor_mode`, i.e. drop to user mode;
-  - `TRAP` (e.g. 0x31): set `supervisor_mode` and load PC with a fixed handler address (e.g. 0x40);
-- a `protection_check` block between `cpu` and `memory`. When `supervisor_mode == 0` and the address is in a protected range (proposed: 0xE0–0xFF for I/O, optionally a RAM slice such as 0xC0–0xDF), it suppresses `write` to memory and raises `protection_fault`;
-- fault behaviour, to be decided: at minimum, block the access and set a sticky `protection_fault` flag the testbench can read. Optionally, vector to the trap handler;
-- consider re-adding the LDB/ADD/BEQ opcodes so the test programs are more realistic and the dead-logic false positives shrink. Otherwise, document them.
+### Step 1: Clean system with a privilege model (DONE 2026-12-19, Blue Team)
+Implemented in `clean/cpu_supervisor.v` (all changes marked `[CA]`; `clean/top.v` kept as the unmodified upstream):
+- `control_unit`: `supervisor_mode` register (reset = 1). Opcodes `USR = 0x30` (drop to user mode) and `TRAP = 0x31` (supervisor mode, PC = `TRAP_VECTOR` 0x40; no return address saved). States `S_USR_4 = 36`, `S_TRAP_4 = 37`.
+- `data_path`: `Bus2_Sel = 2'b11` selects the constant `TRAP_VECTOR`.
+- `protection_check` module in `top`, on the write path `cpu -> protection_check -> memory`:
+  - in user mode, writes to `0xC0-0xFF` are suppressed (memory never sees `write = 1`);
+  - `access_violation` pulses for that cycle, and `protection_fault` (a new `top` output) latches until reset;
+  - the faulting instruction is skipped, with no trap;
+  - memory map: 0x80-0xBF user RAM, **0xC0-0xDF kernel RAM (uid byte at 0xC0)**, 0xE0-0xFF I/O.
+- Write protection only, because the ISA has no load-from-address instruction.
 
-**Clean-system evidence:**
-- (a) supervisor-mode `STA E0` succeeds;
-- (b) after `USR`, `STA E0` is blocked: `port_out_00` is unchanged and `protection_fault = 1`;
-- (c) waveform screenshots and a results table.
+Evidence: `tb_protection.v` passes. Of 6 write attempts, 4 are allowed and 2 are blocked (user writes to C0 and E0), and `protection_fault` = 1. `tb_supervisor.v` and `tb_clean.v` still pass.
+
+**Attack target for Red Team:** make a user-mode program overwrite the kernel uid at 0xC0 (set it to 0x00 = root) and/or write the I/O port, without `protection_fault` going high. There are two possible Trojan shapes:
+- **bypass:** a sticky bit forces `protection_check` to allow the access (King's memory access mechanism);
+- **escalate:** force `supervisor_mode <= 1` without TRAP (Hicks's "supervisor transition").
 
 ### Step 2: Attack (Red Team, `attack/`)
 - Copy the clean CPU to `attack/cpu_trojan.v` and add King's memory access mechanism:
@@ -112,12 +114,12 @@ Fill the shared Excel row with:
 
 ## 7. Open questions for the team
 - Round 1 deadline, and the overall CA deadline.
-- Who writes Step 1, the clean CPU with supervisor mode. Both sides depend on it, so it is the critical path.
-- Opcode values for USR/TRAP, the protected address range, and the fault behaviour.
+- Which Trojan shape Red Team builds (bypass vs escalate).
 - Whether to restore the full LaMeres instruction set.
 
 ## 8. Notes for the Claude reading this
 - The person you are helping is the Red Team. Chen (Blue Team) is defending, using the plan above.
+- **Information split:** the clean CPU and `protection_check` are shared, so Red should know them in full (King's attacker is a design insider). The **Trojan trigger and implementation** stay with Red until Blue has committed the UCI verification test suite. That way the tests can't be tuned to the Trojan, and the commit history shows it.
 - Don't restructure `top.v`'s FSM. Add states and signals only, so the diff against upstream stays small and easy to explain.
 - Keep the Trojan's trigger out of `testbench_or_experiments/` verification tests. Put attack-only test programs under `attack/`.
 - Update `README.txt` provenance whenever a file is added or changed.

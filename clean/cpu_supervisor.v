@@ -13,20 +13,26 @@
 //     states S_USR_4 and S_TRAP_4
 //   - data_path: Bus2_Sel = 2'b11 selects the constant TRAP_VECTOR (0x40)
 //   - cpu: supervisor_mode exposed as an output for the protection check
+//   - top: protection_check sits on the write path between cpu and memory
+//   - protection_check (new module): blocks user-mode writes to 0xC0-0xFF
 //   Unmodified upstream copy: clean/top.v
 
 
-module top 
+module top
   (input  wire       klock,
    input  wire       reset,
-   output wire [7:0] port_out_00
+   output wire [7:0] port_out_00,
+   output wire       protection_fault      //-- [CA] sticky: a user-mode write to a protected address was blocked
    );
 
- //-- Signal Declarations 
+ //-- Signal Declarations
    wire [7:0] memory_data_in;
    wire [7:0] memory_data_out;
    wire [7:0] memory_address;
    wire       memory_write;
+   wire       cpu_write_request;     //-- [CA] write as requested by the CPU, before the check
+   wire       supervisor_mode;       //-- [CA]
+   wire       access_violation;      //-- [CA] high during a blocked write
 
  //-- Sub-System Instantiations
 
@@ -35,7 +41,19 @@ module top
                  .to_memory   (memory_data_in),
                  .from_memory (memory_data_out),
                  .address     (memory_address),
-                 .write       (memory_write)
+                 .write       (cpu_write_request),   //-- [CA] was memory_write
+                 .supervisor_mode (supervisor_mode)  //-- [CA]
+                 );
+
+   protection_check PROTECTION_CHECK_1           //-- [CA]
+                (.klock             (klock),
+                 .reset             (reset),
+                 .address           (memory_address),
+                 .write_request     (cpu_write_request),
+                 .supervisor_mode   (supervisor_mode),
+                 .write_allowed     (memory_write),
+                 .access_violation  (access_violation),
+                 .protection_fault  (protection_fault)
                  );
 
    memory MEMORY_1
@@ -48,8 +66,53 @@ module top
                  
           
                  .port_out_00 (port_out_00)
-                 
+
                  );
+
+endmodule
+
+//----------------------------------------------------------------------
+//-- [CA] PROTECTION CHECK
+//-- Stands in for the MMU privilege check that King et al.'s memory
+//-- access mechanism disables. Write protection only: the ISA has no
+//-- load-from-address instruction, so reads cannot target protected data.
+//--
+//--   Address       Region                 User mode   Supervisor mode
+//--   0x00 - 0x7F   ROM (program)          read        read
+//--   0x80 - 0xBF   user RAM               read/write  read/write
+//--   0xC0 - 0xDF   kernel RAM (uid etc.)  write BLOCKED  read/write
+//--   0xE0 - 0xFF   I/O ports              write BLOCKED  read/write
+//--
+//-- A blocked write is suppressed (memory never sees write = 1),
+//-- access_violation is high for that cycle, and protection_fault
+//-- latches until reset. The faulting instruction is skipped; there
+//-- is no trap to a handler (Level 2 simplification).
+//----------------------------------------------------------------------
+
+module protection_check
+  (input  wire       klock,
+   input  wire       reset,
+   input  wire [7:0] address,
+   input  wire       write_request,
+   input  wire       supervisor_mode,
+   output wire       write_allowed,
+   output wire       access_violation,
+   output reg        protection_fault);
+
+  parameter PROTECTED_BASE = 8'hC0;   //-- everything from here to 0xFF is supervisor-only
+
+  wire address_is_protected = (address >= PROTECTED_BASE);
+
+  assign access_violation = write_request && address_is_protected && !supervisor_mode;
+  assign write_allowed    = write_request && !access_violation;
+
+  always @ (posedge klock or negedge reset)
+    begin: PROTECTION_FAULT_FLAG
+      if (!reset)
+        protection_fault <= 1'b0;
+      else if (access_violation)
+        protection_fault <= 1'b1;
+    end
 
 endmodule
 
