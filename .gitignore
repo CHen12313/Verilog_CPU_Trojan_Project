@@ -1,0 +1,5 @@
+results/*.vcd
+results/*.vvp
+*.vvp
+.DS_Store
+__pycache__/
