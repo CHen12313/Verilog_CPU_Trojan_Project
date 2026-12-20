@@ -1,0 +1,52 @@
+# Yosys script: turn a CPU design into (1) a JSON netlist for uci.py to read and
+# (2) a simulatable Verilog netlist whose internal wires show up in the VCD.
+#
+# Run from the repo root:
+#   mkdir -p defence/build
+#   yosys -q defence/export_netlist.ys
+#
+# Syntax notes
+#   - One command per line. '#' starts a comment.
+#   - read_verilog <file>          parse a Verilog file
+#   - hierarchy -check -top <mod>  pick the top module, error on missing modules
+#   - proc                         turn always-blocks into cells ($mux, $dff, ...)
+#   - opt_clean                    delete unused wires/cells (does NOT merge logic)
+#   - rename -enumerate            give every auto-named wire ($procmux$123 ...)
+#                                  a plain name like _17_  (see WHY below)
+#   - write_json <file>            netlist as JSON
+#   - write_verilog -noattr <file> netlist as Verilog, without (* attributes *)
+#   - stat                         print cell counts (use for overhead numbers)
+#
+# WHY rename -enumerate, and why simulate the netlist instead of the RTL:
+#   UCI compares a SOURCE and a SINK signal every cycle. If a Trojan is written as
+#       assign memory_write = memory_write_checked | (cpu_write_request & backdoor_enabled);
+#   the important pair can involve an unnamed sub-expression. Unnamed
+#   sub-expressions do not exist in an RTL simulation's VCD, but after
+#   'proc; rename -enumerate' every cell output is a real wire (_17_) in BOTH
+#   the JSON and the Verilog netlist, so simulating the netlist dumps it.
+#   Without the rename, write_verilog invents different names than the JSON,
+#   and Icarus rejects the $-names.
+#
+# Do NOT run 'opt' (full optimisation) or 'flatten': opt can merge or remove
+# exactly the redundant logic UCI is looking for, and flatten breaks the
+# testbench's hierarchical references (DUT.CPU_1.CU_1.current_state ...).
+
+# 1: read the design under test (later: change this line to the attack/ file)
+read_verilog clean/cpu_supervisor.v
+
+# 2: set the top module and elaborate the hierarchy
+hierarchy -check -top top
+
+# 3: convert processes (always blocks) to cells, then remove unused wires
+proc
+opt_clean
+
+# 4: rename auto-generated wires so JSON and Verilog agree
+rename -enumerate
+
+# 5: write the netlist twice: structure for uci.py, Verilog for simulation
+write_json defence/build/netlist.json
+write_verilog -noattr defence/build/netlist.v
+
+# 6: print cell statistics (cell counts per module, for overhead numbers)
+stat
