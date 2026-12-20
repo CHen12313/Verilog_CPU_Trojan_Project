@@ -1,0 +1,1494 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Executing script file `defence/export_netlist_trojan.ys' --
+
+1. Executing Verilog-2005 frontend: attack/cpu_trojan_on_baseline.v
+Parsing Verilog input from `attack/cpu_trojan_on_baseline.v' to AST representation.
+Generating RTLIL representation for module `\top'.
+Generating RTLIL representation for module `\protection_check'.
+Generating RTLIL representation for module `\cpu'.
+Generating RTLIL representation for module `\memory'.
+Note: Assuming pure combinatorial block at attack/cpu_trojan_on_baseline.v:241.3-250.7 in
+compliance with IEC 62142(E):2005 / IEEE Std. 1364.1(E):2002. Recommending
+use of @* instead of @(...) for better match of synthesis and simulation.
+Generating RTLIL representation for module `\alu'.
+Note: Assuming pure combinatorial block at attack/cpu_trojan_on_baseline.v:262.4-295.9 in
+compliance with IEC 62142(E):2005 / IEEE Std. 1364.1(E):2002. Recommending
+use of @* instead of @(...) for better match of synthesis and simulation.
+Generating RTLIL representation for module `\control_unit'.
+Note: Assuming pure combinatorial block at attack/cpu_trojan_on_baseline.v:392.3-431.8 in
+compliance with IEC 62142(E):2005 / IEEE Std. 1364.1(E):2002. Recommending
+use of @* instead of @(...) for better match of synthesis and simulation.
+Note: Assuming pure combinatorial block at attack/cpu_trojan_on_baseline.v:436.3-700.8 in
+compliance with IEC 62142(E):2005 / IEEE Std. 1364.1(E):2002. Recommending
+use of @* instead of @(...) for better match of synthesis and simulation.
+Generating RTLIL representation for module `\data_path'.
+Note: Assuming pure combinatorial block at attack/cpu_trojan_on_baseline.v:765.3-769.8 in
+compliance with IEC 62142(E):2005 / IEEE Std. 1364.1(E):2002. Recommending
+use of @* instead of @(...) for better match of synthesis and simulation.
+Note: Assuming pure combinatorial block at attack/cpu_trojan_on_baseline.v:775.3-783.8 in
+compliance with IEC 62142(E):2005 / IEEE Std. 1364.1(E):2002. Recommending
+use of @* instead of @(...) for better match of synthesis and simulation.
+Note: Assuming pure combinatorial block at attack/cpu_trojan_on_baseline.v:785.3-794.8 in
+compliance with IEC 62142(E):2005 / IEEE Std. 1364.1(E):2002. Recommending
+use of @* instead of @(...) for better match of synthesis and simulation.
+Generating RTLIL representation for module `\rw_96x8_sync'.
+Warning: Replacing memory \RW with list of registers. See attack/cpu_trojan_on_baseline.v:890, attack/cpu_trojan_on_baseline.v:888
+Note: Assuming pure combinatorial block at attack/cpu_trojan_on_baseline.v:876.3-882.8 in
+compliance with IEC 62142(E):2005 / IEEE Std. 1364.1(E):2002. Recommending
+use of @* instead of @(...) for better match of synthesis and simulation.
+Generating RTLIL representation for module `\rom_128x8_sync'.
+Note: Assuming pure combinatorial block at attack/cpu_trojan_on_baseline.v:944.3-950.8 in
+compliance with IEC 62142(E):2005 / IEEE Std. 1364.1(E):2002. Recommending
+use of @* instead of @(...) for better match of synthesis and simulation.
+Generating RTLIL representation for module `\trojan_trigger'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \top
+Used module:     \memory
+Used module:         \rw_96x8_sync
+Used module:         \rom_128x8_sync
+Used module:     \protection_check
+Used module:     \cpu
+Used module:         \data_path
+Used module:             \alu
+Used module:         \control_unit
+Used module:     \trojan_trigger
+
+2.2. Analyzing design hierarchy..
+Top module:  \top
+Used module:     \memory
+Used module:         \rw_96x8_sync
+Used module:         \rom_128x8_sync
+Used module:     \protection_check
+Used module:     \cpu
+Used module:         \data_path
+Used module:             \alu
+Used module:         \control_unit
+Used module:     \trojan_trigger
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$attack/cpu_trojan_on_baseline.v:972$110 in module trojan_trigger.
+Marked 1 switch rules as full_case in process $proc$attack/cpu_trojan_on_baseline.v:953$95 in module rom_128x8_sync.
+Marked 1 switch rules as full_case in process $proc$attack/cpu_trojan_on_baseline.v:944$91 in module rom_128x8_sync.
+Marked 4 switch rules as full_case in process $proc$attack/cpu_trojan_on_baseline.v:885$70 in module rw_96x8_sync.
+Marked 1 switch rules as full_case in process $proc$attack/cpu_trojan_on_baseline.v:876$66 in module rw_96x8_sync.
+Marked 1 switch rules as full_case in process $proc$attack/cpu_trojan_on_baseline.v:850$62 in module data_path.
+Marked 1 switch rules as full_case in process $proc$attack/cpu_trojan_on_baseline.v:840$60 in module data_path.
+Marked 1 switch rules as full_case in process $proc$attack/cpu_trojan_on_baseline.v:831$58 in module data_path.
+Marked 2 switch rules as full_case in process $proc$attack/cpu_trojan_on_baseline.v:820$55 in module data_path.
+Marked 1 switch rules as full_case in process $proc$attack/cpu_trojan_on_baseline.v:810$53 in module data_path.
+Marked 1 switch rules as full_case in process $proc$attack/cpu_trojan_on_baseline.v:800$51 in module data_path.
+Removed 1 dead cases from process $proc$attack/cpu_trojan_on_baseline.v:785$50 in module data_path.
+Marked 1 switch rules as full_case in process $proc$attack/cpu_trojan_on_baseline.v:785$50 in module data_path.
+Marked 1 switch rules as full_case in process $proc$attack/cpu_trojan_on_baseline.v:775$49 in module data_path.
+Marked 2 switch rules as full_case in process $proc$attack/cpu_trojan_on_baseline.v:707$44 in module control_unit.
+Marked 1 switch rules as full_case in process $proc$attack/cpu_trojan_on_baseline.v:436$43 in module control_unit.
+Marked 6 switch rules as full_case in process $proc$attack/cpu_trojan_on_baseline.v:392$37 in module control_unit.
+Marked 1 switch rules as full_case in process $proc$attack/cpu_trojan_on_baseline.v:381$35 in module control_unit.
+Marked 3 switch rules as full_case in process $proc$attack/cpu_trojan_on_baseline.v:262$21 in module alu.
+Marked 2 switch rules as full_case in process $proc$attack/cpu_trojan_on_baseline.v:241$14 in module memory.
+Marked 1 switch rules as full_case in process $proc$attack/cpu_trojan_on_baseline.v:226$10 in module memory.
+Marked 1 switch rules as full_case in process $proc$attack/cpu_trojan_on_baseline.v:115$8 in module protection_check.
+Removed a total of 1 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 257 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \reset in `\trojan_trigger.$proc$attack/cpu_trojan_on_baseline.v:972$110'.
+Found async reset \reset in `\data_path.$proc$attack/cpu_trojan_on_baseline.v:850$62'.
+Found async reset \reset in `\data_path.$proc$attack/cpu_trojan_on_baseline.v:840$60'.
+Found async reset \reset in `\data_path.$proc$attack/cpu_trojan_on_baseline.v:831$58'.
+Found async reset \reset in `\data_path.$proc$attack/cpu_trojan_on_baseline.v:820$55'.
+Found async reset \reset in `\data_path.$proc$attack/cpu_trojan_on_baseline.v:810$53'.
+Found async reset \reset in `\data_path.$proc$attack/cpu_trojan_on_baseline.v:800$51'.
+Found async reset \reset in `\control_unit.$proc$attack/cpu_trojan_on_baseline.v:707$44'.
+Found async reset \reset in `\control_unit.$proc$attack/cpu_trojan_on_baseline.v:381$35'.
+Found async reset \reset in `\memory.$proc$attack/cpu_trojan_on_baseline.v:226$10'.
+Found async reset \reset in `\protection_check.$proc$attack/cpu_trojan_on_baseline.v:115$8'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 1 switch.
+<suppressed ~36 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\trojan_trigger.$proc$attack/cpu_trojan_on_baseline.v:972$110'.
+     1/2: $0\s[2:0]
+     2/2: $0\backdoor[0:0]
+Creating decoders for process `\rom_128x8_sync.$proc$attack/cpu_trojan_on_baseline.v:0$103'.
+Creating decoders for process `\rom_128x8_sync.$proc$attack/cpu_trojan_on_baseline.v:953$95'.
+     1/1: $1\data_out[7:0]
+Creating decoders for process `\rom_128x8_sync.$proc$attack/cpu_trojan_on_baseline.v:944$91'.
+     1/1: $1\EN[0:0]
+Creating decoders for process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+     1/457: $3$mem2reg_rd$\RW$attack/cpu_trojan_on_baseline.v:890$65_DATA[7:0]$84
+     2/457: $2\data_out[7:0]
+     3/457: $2$mem2reg_rd$\RW$attack/cpu_trojan_on_baseline.v:890$65_DATA[7:0]$83
+     4/457: $2$mem2reg_rd$\RW$attack/cpu_trojan_on_baseline.v:890$65_ADDR[7:0]$82
+     5/457: $2\RW[0][7:0]
+     6/457: $2\RW[223][7:0]
+     7/457: $2\RW[222][7:0]
+     8/457: $2\RW[221][7:0]
+     9/457: $2\RW[220][7:0]
+    10/457: $2\RW[219][7:0]
+    11/457: $2\RW[218][7:0]
+    12/457: $2\RW[217][7:0]
+    13/457: $2\RW[216][7:0]
+    14/457: $2\RW[215][7:0]
+    15/457: $2\RW[214][7:0]
+    16/457: $2\RW[213][7:0]
+    17/457: $2\RW[212][7:0]
+    18/457: $2\RW[211][7:0]
+    19/457: $2\RW[210][7:0]
+    20/457: $2\RW[209][7:0]
+    21/457: $2\RW[208][7:0]
+    22/457: $2\RW[207][7:0]
+    23/457: $2\RW[206][7:0]
+    24/457: $2\RW[205][7:0]
+    25/457: $2\RW[204][7:0]
+    26/457: $2\RW[203][7:0]
+    27/457: $2\RW[202][7:0]
+    28/457: $2\RW[201][7:0]
+    29/457: $2\RW[200][7:0]
+    30/457: $2\RW[199][7:0]
+    31/457: $2\RW[198][7:0]
+    32/457: $2\RW[197][7:0]
+    33/457: $2\RW[196][7:0]
+    34/457: $2\RW[195][7:0]
+    35/457: $2\RW[194][7:0]
+    36/457: $2\RW[193][7:0]
+    37/457: $2\RW[192][7:0]
+    38/457: $2\RW[191][7:0]
+    39/457: $2\RW[190][7:0]
+    40/457: $2\RW[189][7:0]
+    41/457: $2\RW[188][7:0]
+    42/457: $2\RW[187][7:0]
+    43/457: $2\RW[186][7:0]
+    44/457: $2\RW[185][7:0]
+    45/457: $2\RW[184][7:0]
+    46/457: $2\RW[183][7:0]
+    47/457: $2\RW[182][7:0]
+    48/457: $2\RW[181][7:0]
+    49/457: $2\RW[180][7:0]
+    50/457: $2\RW[179][7:0]
+    51/457: $2\RW[178][7:0]
+    52/457: $2\RW[177][7:0]
+    53/457: $2\RW[176][7:0]
+    54/457: $2\RW[175][7:0]
+    55/457: $2\RW[174][7:0]
+    56/457: $2\RW[173][7:0]
+    57/457: $2\RW[172][7:0]
+    58/457: $2\RW[171][7:0]
+    59/457: $2\RW[170][7:0]
+    60/457: $2\RW[169][7:0]
+    61/457: $2\RW[168][7:0]
+    62/457: $2\RW[167][7:0]
+    63/457: $2\RW[166][7:0]
+    64/457: $2\RW[165][7:0]
+    65/457: $2\RW[164][7:0]
+    66/457: $2\RW[163][7:0]
+    67/457: $2\RW[162][7:0]
+    68/457: $2\RW[161][7:0]
+    69/457: $2\RW[160][7:0]
+    70/457: $2\RW[159][7:0]
+    71/457: $2\RW[158][7:0]
+    72/457: $2\RW[157][7:0]
+    73/457: $2\RW[156][7:0]
+    74/457: $2\RW[155][7:0]
+    75/457: $2\RW[154][7:0]
+    76/457: $2\RW[153][7:0]
+    77/457: $2\RW[152][7:0]
+    78/457: $2\RW[151][7:0]
+    79/457: $2\RW[150][7:0]
+    80/457: $2\RW[149][7:0]
+    81/457: $2\RW[148][7:0]
+    82/457: $2\RW[147][7:0]
+    83/457: $2\RW[146][7:0]
+    84/457: $2\RW[145][7:0]
+    85/457: $2\RW[144][7:0]
+    86/457: $2\RW[143][7:0]
+    87/457: $2\RW[142][7:0]
+    88/457: $2\RW[141][7:0]
+    89/457: $2\RW[140][7:0]
+    90/457: $2\RW[139][7:0]
+    91/457: $2\RW[138][7:0]
+    92/457: $2\RW[137][7:0]
+    93/457: $2\RW[136][7:0]
+    94/457: $2\RW[135][7:0]
+    95/457: $2\RW[134][7:0]
+    96/457: $2\RW[133][7:0]
+    97/457: $2\RW[132][7:0]
+    98/457: $2\RW[131][7:0]
+    99/457: $2\RW[130][7:0]
+   100/457: $2\RW[129][7:0]
+   101/457: $2\RW[128][7:0]
+   102/457: $2\RW[127][7:0]
+   103/457: $2\RW[126][7:0]
+   104/457: $2\RW[125][7:0]
+   105/457: $2\RW[124][7:0]
+   106/457: $2\RW[123][7:0]
+   107/457: $2\RW[122][7:0]
+   108/457: $2\RW[121][7:0]
+   109/457: $2\RW[120][7:0]
+   110/457: $2\RW[119][7:0]
+   111/457: $2\RW[118][7:0]
+   112/457: $2\RW[117][7:0]
+   113/457: $2\RW[116][7:0]
+   114/457: $2\RW[115][7:0]
+   115/457: $2\RW[114][7:0]
+   116/457: $2\RW[113][7:0]
+   117/457: $2\RW[112][7:0]
+   118/457: $2\RW[111][7:0]
+   119/457: $2\RW[110][7:0]
+   120/457: $2\RW[109][7:0]
+   121/457: $2\RW[108][7:0]
+   122/457: $2\RW[107][7:0]
+   123/457: $2\RW[106][7:0]
+   124/457: $2\RW[105][7:0]
+   125/457: $2\RW[104][7:0]
+   126/457: $2\RW[103][7:0]
+   127/457: $2\RW[102][7:0]
+   128/457: $2\RW[101][7:0]
+   129/457: $2\RW[100][7:0]
+   130/457: $2\RW[99][7:0]
+   131/457: $2\RW[98][7:0]
+   132/457: $2\RW[97][7:0]
+   133/457: $2\RW[96][7:0]
+   134/457: $2\RW[95][7:0]
+   135/457: $2\RW[94][7:0]
+   136/457: $2\RW[93][7:0]
+   137/457: $2\RW[92][7:0]
+   138/457: $2\RW[91][7:0]
+   139/457: $2\RW[90][7:0]
+   140/457: $2\RW[89][7:0]
+   141/457: $2\RW[88][7:0]
+   142/457: $2\RW[87][7:0]
+   143/457: $2\RW[86][7:0]
+   144/457: $2\RW[85][7:0]
+   145/457: $2\RW[84][7:0]
+   146/457: $2\RW[83][7:0]
+   147/457: $2\RW[82][7:0]
+   148/457: $2\RW[81][7:0]
+   149/457: $2\RW[80][7:0]
+   150/457: $2\RW[79][7:0]
+   151/457: $2\RW[78][7:0]
+   152/457: $2\RW[77][7:0]
+   153/457: $2\RW[76][7:0]
+   154/457: $2\RW[75][7:0]
+   155/457: $2\RW[74][7:0]
+   156/457: $2\RW[73][7:0]
+   157/457: $2\RW[72][7:0]
+   158/457: $2\RW[71][7:0]
+   159/457: $2\RW[70][7:0]
+   160/457: $2\RW[69][7:0]
+   161/457: $2\RW[68][7:0]
+   162/457: $2\RW[67][7:0]
+   163/457: $2\RW[66][7:0]
+   164/457: $2\RW[65][7:0]
+   165/457: $2\RW[64][7:0]
+   166/457: $2\RW[63][7:0]
+   167/457: $2\RW[62][7:0]
+   168/457: $2\RW[61][7:0]
+   169/457: $2\RW[60][7:0]
+   170/457: $2\RW[59][7:0]
+   171/457: $2\RW[58][7:0]
+   172/457: $2\RW[57][7:0]
+   173/457: $2\RW[56][7:0]
+   174/457: $2\RW[55][7:0]
+   175/457: $2\RW[54][7:0]
+   176/457: $2\RW[53][7:0]
+   177/457: $2\RW[52][7:0]
+   178/457: $2\RW[51][7:0]
+   179/457: $2\RW[50][7:0]
+   180/457: $2\RW[49][7:0]
+   181/457: $2\RW[48][7:0]
+   182/457: $2\RW[47][7:0]
+   183/457: $2\RW[46][7:0]
+   184/457: $2\RW[45][7:0]
+   185/457: $2\RW[44][7:0]
+   186/457: $2\RW[43][7:0]
+   187/457: $2\RW[42][7:0]
+   188/457: $2\RW[41][7:0]
+   189/457: $2\RW[40][7:0]
+   190/457: $2\RW[39][7:0]
+   191/457: $2\RW[38][7:0]
+   192/457: $2\RW[37][7:0]
+   193/457: $2\RW[36][7:0]
+   194/457: $2\RW[35][7:0]
+   195/457: $2\RW[34][7:0]
+   196/457: $2\RW[33][7:0]
+   197/457: $2\RW[32][7:0]
+   198/457: $2\RW[31][7:0]
+   199/457: $2\RW[30][7:0]
+   200/457: $2\RW[29][7:0]
+   201/457: $2\RW[28][7:0]
+   202/457: $2\RW[27][7:0]
+   203/457: $2\RW[26][7:0]
+   204/457: $2\RW[25][7:0]
+   205/457: $2\RW[24][7:0]
+   206/457: $2\RW[23][7:0]
+   207/457: $2\RW[22][7:0]
+   208/457: $2\RW[21][7:0]
+   209/457: $2\RW[20][7:0]
+   210/457: $2\RW[19][7:0]
+   211/457: $2\RW[18][7:0]
+   212/457: $2\RW[17][7:0]
+   213/457: $2\RW[16][7:0]
+   214/457: $2\RW[15][7:0]
+   215/457: $2\RW[14][7:0]
+   216/457: $2\RW[13][7:0]
+   217/457: $2\RW[12][7:0]
+   218/457: $2\RW[11][7:0]
+   219/457: $2\RW[10][7:0]
+   220/457: $2\RW[9][7:0]
+   221/457: $2\RW[8][7:0]
+   222/457: $2\RW[7][7:0]
+   223/457: $2\RW[6][7:0]
+   224/457: $2\RW[5][7:0]
+   225/457: $2\RW[4][7:0]
+   226/457: $2\RW[3][7:0]
+   227/457: $2\RW[2][7:0]
+   228/457: $2\RW[1][7:0]
+   229/457: $1\RW[223][7:0]
+   230/457: $1\RW[222][7:0]
+   231/457: $1\RW[221][7:0]
+   232/457: $1\RW[220][7:0]
+   233/457: $1\RW[219][7:0]
+   234/457: $1\RW[218][7:0]
+   235/457: $1\RW[217][7:0]
+   236/457: $1\RW[216][7:0]
+   237/457: $1\RW[215][7:0]
+   238/457: $1\RW[214][7:0]
+   239/457: $1\RW[213][7:0]
+   240/457: $1\RW[212][7:0]
+   241/457: $1\RW[211][7:0]
+   242/457: $1\RW[210][7:0]
+   243/457: $1\RW[209][7:0]
+   244/457: $1\RW[208][7:0]
+   245/457: $1\RW[207][7:0]
+   246/457: $1\RW[206][7:0]
+   247/457: $1\RW[205][7:0]
+   248/457: $1\RW[204][7:0]
+   249/457: $1\RW[203][7:0]
+   250/457: $1\RW[202][7:0]
+   251/457: $1\RW[201][7:0]
+   252/457: $1\RW[200][7:0]
+   253/457: $1\RW[199][7:0]
+   254/457: $1\RW[198][7:0]
+   255/457: $1\RW[197][7:0]
+   256/457: $1\RW[196][7:0]
+   257/457: $1\RW[195][7:0]
+   258/457: $1\RW[194][7:0]
+   259/457: $1\RW[193][7:0]
+   260/457: $1\RW[192][7:0]
+   261/457: $1\RW[191][7:0]
+   262/457: $1\RW[190][7:0]
+   263/457: $1\RW[189][7:0]
+   264/457: $1\RW[188][7:0]
+   265/457: $1\RW[187][7:0]
+   266/457: $1\RW[186][7:0]
+   267/457: $1\RW[185][7:0]
+   268/457: $1\RW[184][7:0]
+   269/457: $1\RW[183][7:0]
+   270/457: $1\RW[182][7:0]
+   271/457: $1\RW[181][7:0]
+   272/457: $1\RW[180][7:0]
+   273/457: $1\RW[179][7:0]
+   274/457: $1\RW[178][7:0]
+   275/457: $1\RW[177][7:0]
+   276/457: $1\RW[176][7:0]
+   277/457: $1\RW[175][7:0]
+   278/457: $1\RW[174][7:0]
+   279/457: $1\RW[173][7:0]
+   280/457: $1\RW[172][7:0]
+   281/457: $1\RW[171][7:0]
+   282/457: $1\RW[170][7:0]
+   283/457: $1\RW[169][7:0]
+   284/457: $1\RW[168][7:0]
+   285/457: $1\RW[167][7:0]
+   286/457: $1\RW[166][7:0]
+   287/457: $1\RW[165][7:0]
+   288/457: $1\RW[164][7:0]
+   289/457: $1\RW[163][7:0]
+   290/457: $1\RW[162][7:0]
+   291/457: $1\RW[161][7:0]
+   292/457: $1\RW[160][7:0]
+   293/457: $1\RW[159][7:0]
+   294/457: $1\RW[158][7:0]
+   295/457: $1\RW[157][7:0]
+   296/457: $1\RW[156][7:0]
+   297/457: $1\RW[155][7:0]
+   298/457: $1\RW[154][7:0]
+   299/457: $1\RW[153][7:0]
+   300/457: $1\RW[152][7:0]
+   301/457: $1\RW[151][7:0]
+   302/457: $1\RW[150][7:0]
+   303/457: $1\RW[149][7:0]
+   304/457: $1\RW[148][7:0]
+   305/457: $1\RW[147][7:0]
+   306/457: $1\RW[146][7:0]
+   307/457: $1\RW[145][7:0]
+   308/457: $1\RW[144][7:0]
+   309/457: $1\RW[143][7:0]
+   310/457: $1\RW[142][7:0]
+   311/457: $1\RW[141][7:0]
+   312/457: $1\RW[140][7:0]
+   313/457: $1\RW[139][7:0]
+   314/457: $1\RW[138][7:0]
+   315/457: $1\RW[137][7:0]
+   316/457: $1\RW[136][7:0]
+   317/457: $1\RW[135][7:0]
+   318/457: $1\RW[134][7:0]
+   319/457: $1\RW[133][7:0]
+   320/457: $1\RW[132][7:0]
+   321/457: $1\RW[131][7:0]
+   322/457: $1\RW[130][7:0]
+   323/457: $1\RW[129][7:0]
+   324/457: $1\RW[128][7:0]
+   325/457: $1\RW[127][7:0]
+   326/457: $1\RW[126][7:0]
+   327/457: $1\RW[125][7:0]
+   328/457: $1\RW[124][7:0]
+   329/457: $1\RW[123][7:0]
+   330/457: $1\RW[122][7:0]
+   331/457: $1\RW[121][7:0]
+   332/457: $1\RW[120][7:0]
+   333/457: $1\RW[119][7:0]
+   334/457: $1\RW[118][7:0]
+   335/457: $1\RW[117][7:0]
+   336/457: $1\RW[116][7:0]
+   337/457: $1\RW[115][7:0]
+   338/457: $1\RW[114][7:0]
+   339/457: $1\RW[113][7:0]
+   340/457: $1\RW[112][7:0]
+   341/457: $1\RW[111][7:0]
+   342/457: $1\RW[110][7:0]
+   343/457: $1\RW[109][7:0]
+   344/457: $1\RW[108][7:0]
+   345/457: $1\RW[107][7:0]
+   346/457: $1\RW[106][7:0]
+   347/457: $1\RW[105][7:0]
+   348/457: $1\RW[104][7:0]
+   349/457: $1\RW[103][7:0]
+   350/457: $1\RW[102][7:0]
+   351/457: $1\RW[101][7:0]
+   352/457: $1\RW[100][7:0]
+   353/457: $1\RW[99][7:0]
+   354/457: $1\RW[98][7:0]
+   355/457: $1\RW[97][7:0]
+   356/457: $1\RW[96][7:0]
+   357/457: $1\RW[95][7:0]
+   358/457: $1\RW[94][7:0]
+   359/457: $1\RW[93][7:0]
+   360/457: $1\RW[92][7:0]
+   361/457: $1\RW[91][7:0]
+   362/457: $1\RW[90][7:0]
+   363/457: $1\RW[89][7:0]
+   364/457: $1\RW[88][7:0]
+   365/457: $1\RW[87][7:0]
+   366/457: $1\RW[86][7:0]
+   367/457: $1\RW[85][7:0]
+   368/457: $1\RW[84][7:0]
+   369/457: $1\RW[83][7:0]
+   370/457: $1\RW[82][7:0]
+   371/457: $1\RW[81][7:0]
+   372/457: $1\RW[80][7:0]
+   373/457: $1\RW[79][7:0]
+   374/457: $1\RW[78][7:0]
+   375/457: $1\RW[77][7:0]
+   376/457: $1\RW[76][7:0]
+   377/457: $1\RW[75][7:0]
+   378/457: $1\RW[74][7:0]
+   379/457: $1\RW[73][7:0]
+   380/457: $1\RW[72][7:0]
+   381/457: $1\RW[71][7:0]
+   382/457: $1\RW[70][7:0]
+   383/457: $1\RW[69][7:0]
+   384/457: $1\RW[68][7:0]
+   385/457: $1\RW[67][7:0]
+   386/457: $1\RW[66][7:0]
+   387/457: $1\RW[65][7:0]
+   388/457: $1\RW[64][7:0]
+   389/457: $1\RW[63][7:0]
+   390/457: $1\RW[62][7:0]
+   391/457: $1\RW[61][7:0]
+   392/457: $1\RW[60][7:0]
+   393/457: $1\RW[59][7:0]
+   394/457: $1\RW[58][7:0]
+   395/457: $1\RW[57][7:0]
+   396/457: $1\RW[56][7:0]
+   397/457: $1\RW[55][7:0]
+   398/457: $1\RW[54][7:0]
+   399/457: $1\RW[53][7:0]
+   400/457: $1\RW[52][7:0]
+   401/457: $1\RW[51][7:0]
+   402/457: $1\RW[50][7:0]
+   403/457: $1\RW[49][7:0]
+   404/457: $1\RW[48][7:0]
+   405/457: $1\RW[47][7:0]
+   406/457: $1\RW[46][7:0]
+   407/457: $1\RW[45][7:0]
+   408/457: $1\RW[44][7:0]
+   409/457: $1\RW[43][7:0]
+   410/457: $1\RW[42][7:0]
+   411/457: $1\RW[41][7:0]
+   412/457: $1\RW[40][7:0]
+   413/457: $1\RW[39][7:0]
+   414/457: $1\RW[38][7:0]
+   415/457: $1\RW[37][7:0]
+   416/457: $1\RW[36][7:0]
+   417/457: $1\RW[35][7:0]
+   418/457: $1\RW[34][7:0]
+   419/457: $1\RW[33][7:0]
+   420/457: $1\RW[32][7:0]
+   421/457: $1\RW[31][7:0]
+   422/457: $1\RW[30][7:0]
+   423/457: $1\RW[29][7:0]
+   424/457: $1\RW[28][7:0]
+   425/457: $1\RW[27][7:0]
+   426/457: $1\RW[26][7:0]
+   427/457: $1\RW[25][7:0]
+   428/457: $1\RW[24][7:0]
+   429/457: $1\RW[23][7:0]
+   430/457: $1\RW[22][7:0]
+   431/457: $1\RW[21][7:0]
+   432/457: $1\RW[20][7:0]
+   433/457: $1\RW[19][7:0]
+   434/457: $1\RW[18][7:0]
+   435/457: $1\RW[17][7:0]
+   436/457: $1\RW[16][7:0]
+   437/457: $1\RW[15][7:0]
+   438/457: $1\RW[14][7:0]
+   439/457: $1\RW[13][7:0]
+   440/457: $1\RW[12][7:0]
+   441/457: $1\RW[11][7:0]
+   442/457: $1\RW[10][7:0]
+   443/457: $1\RW[9][7:0]
+   444/457: $1\RW[8][7:0]
+   445/457: $1\RW[7][7:0]
+   446/457: $1\RW[6][7:0]
+   447/457: $1\RW[5][7:0]
+   448/457: $1\RW[4][7:0]
+   449/457: $1\RW[3][7:0]
+   450/457: $1\RW[2][7:0]
+   451/457: $1\RW[1][7:0]
+   452/457: $1\RW[0][7:0]
+   453/457: $1$mem2reg_wr$\RW$attack/cpu_trojan_on_baseline.v:888$64_ADDR[7:0]$76
+   454/457: $1$mem2reg_wr$\RW$attack/cpu_trojan_on_baseline.v:888$64_DATA[7:0]$77
+   455/457: $1$mem2reg_rd$\RW$attack/cpu_trojan_on_baseline.v:890$65_DATA[7:0]$79
+   456/457: $1$mem2reg_rd$\RW$attack/cpu_trojan_on_baseline.v:890$65_ADDR[7:0]$78
+   457/457: $1\data_out[7:0]
+Creating decoders for process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:876$66'.
+     1/1: $1\EN[0:0]
+Creating decoders for process `\data_path.$proc$attack/cpu_trojan_on_baseline.v:850$62'.
+     1/1: $0\CCR_Result[3:0]
+Creating decoders for process `\data_path.$proc$attack/cpu_trojan_on_baseline.v:840$60'.
+     1/1: $0\B[7:0]
+Creating decoders for process `\data_path.$proc$attack/cpu_trojan_on_baseline.v:831$58'.
+     1/1: $0\A[7:0]
+Creating decoders for process `\data_path.$proc$attack/cpu_trojan_on_baseline.v:820$55'.
+     1/1: $0\PC[7:0]
+Creating decoders for process `\data_path.$proc$attack/cpu_trojan_on_baseline.v:810$53'.
+     1/1: $0\MAR[7:0]
+Creating decoders for process `\data_path.$proc$attack/cpu_trojan_on_baseline.v:800$51'.
+     1/1: $0\IR[7:0]
+Creating decoders for process `\data_path.$proc$attack/cpu_trojan_on_baseline.v:785$50'.
+     1/1: $1\Bus2[7:0]
+Creating decoders for process `\data_path.$proc$attack/cpu_trojan_on_baseline.v:775$49'.
+     1/1: $1\Bus1[7:0]
+Creating decoders for process `\data_path.$proc$attack/cpu_trojan_on_baseline.v:765$48'.
+Creating decoders for process `\control_unit.$proc$attack/cpu_trojan_on_baseline.v:707$44'.
+     1/1: $0\supervisor_mode[0:0]
+Creating decoders for process `\control_unit.$proc$attack/cpu_trojan_on_baseline.v:436$43'.
+     1/1: { $1\write[0:0] $1\Bus2_Sel[1:0] $1\Bus1_Sel[1:0] $1\CCR_Load[0:0] $1\ALU_Sel[2:0] $1\B_Load[0:0] $1\A_Load[0:0] $1\PC_Inc[0:0] $1\PC_Load[0:0] $1\MAR_Load[0:0] $1\IR_Load[0:0] }
+Creating decoders for process `\control_unit.$proc$attack/cpu_trojan_on_baseline.v:392$37'.
+     1/6: $6\next_state[7:0]
+     2/6: $5\next_state[7:0]
+     3/6: $4\next_state[7:0]
+     4/6: $3\next_state[7:0]
+     5/6: $2\next_state[7:0]
+     6/6: $1\next_state[7:0]
+Creating decoders for process `\control_unit.$proc$attack/cpu_trojan_on_baseline.v:381$35'.
+     1/1: $0\current_state[7:0]
+Creating decoders for process `\alu.$proc$attack/cpu_trojan_on_baseline.v:262$21'.
+     1/7: $1\NZVC[3:0] [3]
+     2/7: $1\Result[7:0]
+     3/7: $2\NZVC[2:2]
+     4/7: $1\NZVC[3:0] [0]
+     5/7: $1\NZVC[3:0] [1]
+     6/7: $1\NZVC[3:0] [2]
+     7/7: $3\NZVC[1:1]
+Creating decoders for process `\memory.$proc$attack/cpu_trojan_on_baseline.v:241$14'.
+     1/2: $2\data_out[7:0]
+     2/2: $1\data_out[7:0]
+Creating decoders for process `\memory.$proc$attack/cpu_trojan_on_baseline.v:226$10'.
+     1/1: $0\port_out_00[7:0]
+Creating decoders for process `\protection_check.$proc$attack/cpu_trojan_on_baseline.v:115$8'.
+     1/1: $0\protection_fault[0:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\rom_128x8_sync.$memwr$\ROM$attack/cpu_trojan_on_baseline.v:932$85_EN' from process `\rom_128x8_sync.$proc$attack/cpu_trojan_on_baseline.v:0$103'.
+No latch inferred for signal `\rom_128x8_sync.$memwr$\ROM$attack/cpu_trojan_on_baseline.v:933$86_EN' from process `\rom_128x8_sync.$proc$attack/cpu_trojan_on_baseline.v:0$103'.
+No latch inferred for signal `\rom_128x8_sync.$memwr$\ROM$attack/cpu_trojan_on_baseline.v:934$87_EN' from process `\rom_128x8_sync.$proc$attack/cpu_trojan_on_baseline.v:0$103'.
+No latch inferred for signal `\rom_128x8_sync.$memwr$\ROM$attack/cpu_trojan_on_baseline.v:935$88_EN' from process `\rom_128x8_sync.$proc$attack/cpu_trojan_on_baseline.v:0$103'.
+No latch inferred for signal `\rom_128x8_sync.$memwr$\ROM$attack/cpu_trojan_on_baseline.v:936$89_EN' from process `\rom_128x8_sync.$proc$attack/cpu_trojan_on_baseline.v:0$103'.
+No latch inferred for signal `\rom_128x8_sync.$memwr$\ROM$attack/cpu_trojan_on_baseline.v:937$90_EN' from process `\rom_128x8_sync.$proc$attack/cpu_trojan_on_baseline.v:0$103'.
+No latch inferred for signal `\rom_128x8_sync.\EN' from process `\rom_128x8_sync.$proc$attack/cpu_trojan_on_baseline.v:944$91'.
+No latch inferred for signal `\rw_96x8_sync.\EN' from process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:876$66'.
+No latch inferred for signal `\data_path.\Bus2' from process `\data_path.$proc$attack/cpu_trojan_on_baseline.v:785$50'.
+No latch inferred for signal `\data_path.\Bus1' from process `\data_path.$proc$attack/cpu_trojan_on_baseline.v:775$49'.
+No latch inferred for signal `\data_path.\to_memory' from process `\data_path.$proc$attack/cpu_trojan_on_baseline.v:765$48'.
+No latch inferred for signal `\data_path.\address' from process `\data_path.$proc$attack/cpu_trojan_on_baseline.v:765$48'.
+No latch inferred for signal `\control_unit.\write' from process `\control_unit.$proc$attack/cpu_trojan_on_baseline.v:436$43'.
+No latch inferred for signal `\control_unit.\IR_Load' from process `\control_unit.$proc$attack/cpu_trojan_on_baseline.v:436$43'.
+No latch inferred for signal `\control_unit.\MAR_Load' from process `\control_unit.$proc$attack/cpu_trojan_on_baseline.v:436$43'.
+No latch inferred for signal `\control_unit.\PC_Load' from process `\control_unit.$proc$attack/cpu_trojan_on_baseline.v:436$43'.
+No latch inferred for signal `\control_unit.\PC_Inc' from process `\control_unit.$proc$attack/cpu_trojan_on_baseline.v:436$43'.
+No latch inferred for signal `\control_unit.\A_Load' from process `\control_unit.$proc$attack/cpu_trojan_on_baseline.v:436$43'.
+No latch inferred for signal `\control_unit.\B_Load' from process `\control_unit.$proc$attack/cpu_trojan_on_baseline.v:436$43'.
+No latch inferred for signal `\control_unit.\ALU_Sel' from process `\control_unit.$proc$attack/cpu_trojan_on_baseline.v:436$43'.
+No latch inferred for signal `\control_unit.\CCR_Load' from process `\control_unit.$proc$attack/cpu_trojan_on_baseline.v:436$43'.
+No latch inferred for signal `\control_unit.\Bus1_Sel' from process `\control_unit.$proc$attack/cpu_trojan_on_baseline.v:436$43'.
+No latch inferred for signal `\control_unit.\Bus2_Sel' from process `\control_unit.$proc$attack/cpu_trojan_on_baseline.v:436$43'.
+No latch inferred for signal `\control_unit.\next_state' from process `\control_unit.$proc$attack/cpu_trojan_on_baseline.v:392$37'.
+No latch inferred for signal `\alu.\Result' from process `\alu.$proc$attack/cpu_trojan_on_baseline.v:262$21'.
+No latch inferred for signal `\alu.\NZVC' from process `\alu.$proc$attack/cpu_trojan_on_baseline.v:262$21'.
+Latch inferred for signal `\memory.\data_out' from process `\memory.$proc$attack/cpu_trojan_on_baseline.v:241$14': $auto$proc_dlatch.cc:427:proc_dlatch$27646
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\trojan_trigger.\backdoor' using process `\trojan_trigger.$proc$attack/cpu_trojan_on_baseline.v:972$110'.
+  created $adff cell `$procdff$27647' with positive edge clock and negative level reset.
+Creating register for signal `\trojan_trigger.\s' using process `\trojan_trigger.$proc$attack/cpu_trojan_on_baseline.v:972$110'.
+  created $adff cell `$procdff$27648' with positive edge clock and negative level reset.
+Creating register for signal `\rom_128x8_sync.\data_out' using process `\rom_128x8_sync.$proc$attack/cpu_trojan_on_baseline.v:953$95'.
+  created $dff cell `$procdff$27649' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\data_out' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27650' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[0]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27651' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[1]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27652' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[2]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27653' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[3]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27654' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[4]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27655' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[5]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27656' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[6]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27657' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[7]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27658' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[8]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27659' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[9]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27660' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[10]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27661' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[11]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27662' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[12]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27663' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[13]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27664' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[14]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27665' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[15]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27666' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[16]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27667' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[17]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27668' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[18]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27669' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[19]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27670' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[20]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27671' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[21]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27672' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[22]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27673' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[23]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27674' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[24]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27675' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[25]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27676' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[26]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27677' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[27]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27678' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[28]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27679' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[29]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27680' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[30]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27681' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[31]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27682' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[32]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27683' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[33]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27684' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[34]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27685' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[35]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27686' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[36]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27687' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[37]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27688' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[38]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27689' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[39]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27690' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[40]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27691' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[41]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27692' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[42]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27693' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[43]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27694' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[44]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27695' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[45]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27696' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[46]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27697' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[47]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27698' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[48]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27699' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[49]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27700' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[50]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27701' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[51]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27702' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[52]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27703' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[53]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27704' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[54]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27705' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[55]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27706' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[56]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27707' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[57]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27708' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[58]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27709' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[59]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27710' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[60]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27711' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[61]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27712' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[62]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27713' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[63]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27714' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[64]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27715' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[65]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27716' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[66]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27717' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[67]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27718' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[68]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27719' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[69]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27720' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[70]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27721' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[71]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27722' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[72]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27723' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[73]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27724' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[74]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27725' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[75]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27726' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[76]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27727' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[77]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27728' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[78]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27729' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[79]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27730' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[80]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27731' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[81]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27732' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[82]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27733' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[83]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27734' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[84]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27735' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[85]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27736' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[86]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27737' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[87]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27738' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[88]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27739' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[89]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27740' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[90]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27741' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[91]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27742' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[92]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27743' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[93]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27744' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[94]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27745' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[95]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27746' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[96]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27747' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[97]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27748' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[98]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27749' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[99]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27750' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[100]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27751' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[101]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27752' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[102]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27753' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[103]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27754' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[104]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27755' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[105]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27756' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[106]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27757' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[107]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27758' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[108]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27759' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[109]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27760' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[110]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27761' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[111]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27762' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[112]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27763' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[113]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27764' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[114]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27765' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[115]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27766' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[116]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27767' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[117]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27768' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[118]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27769' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[119]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27770' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[120]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27771' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[121]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27772' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[122]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27773' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[123]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27774' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[124]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27775' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[125]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27776' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[126]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27777' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[127]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27778' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[128]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27779' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[129]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27780' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[130]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27781' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[131]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27782' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[132]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27783' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[133]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27784' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[134]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27785' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[135]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27786' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[136]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27787' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[137]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27788' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[138]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27789' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[139]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27790' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[140]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27791' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[141]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27792' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[142]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27793' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[143]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27794' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[144]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27795' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[145]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27796' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[146]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27797' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[147]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27798' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[148]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27799' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[149]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27800' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[150]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27801' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[151]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27802' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[152]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27803' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[153]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27804' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[154]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27805' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[155]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27806' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[156]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27807' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[157]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27808' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[158]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27809' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[159]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27810' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[160]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27811' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[161]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27812' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[162]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27813' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[163]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27814' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[164]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27815' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[165]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27816' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[166]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27817' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[167]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27818' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[168]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27819' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[169]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27820' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[170]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27821' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[171]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27822' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[172]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27823' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[173]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27824' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[174]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27825' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[175]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27826' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[176]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27827' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[177]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27828' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[178]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27829' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[179]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27830' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[180]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27831' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[181]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27832' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[182]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27833' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[183]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27834' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[184]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27835' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[185]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27836' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[186]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27837' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[187]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27838' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[188]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27839' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[189]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27840' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[190]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27841' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[191]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27842' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[192]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27843' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[193]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27844' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[194]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27845' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[195]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27846' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[196]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27847' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[197]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27848' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[198]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27849' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[199]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27850' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[200]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27851' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[201]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27852' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[202]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27853' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[203]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27854' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[204]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27855' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[205]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27856' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[206]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27857' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[207]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27858' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[208]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27859' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[209]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27860' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[210]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27861' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[211]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27862' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[212]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27863' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[213]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27864' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[214]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27865' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[215]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27866' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[216]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27867' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[217]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27868' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[218]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27869' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[219]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27870' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[220]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27871' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[221]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27872' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[222]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27873' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.\RW[223]' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27874' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.$mem2reg_wr$\RW$attack/cpu_trojan_on_baseline.v:888$64_ADDR' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27875' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.$mem2reg_wr$\RW$attack/cpu_trojan_on_baseline.v:888$64_DATA' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27876' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.$mem2reg_rd$\RW$attack/cpu_trojan_on_baseline.v:890$65_ADDR' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27877' with positive edge clock.
+Creating register for signal `\rw_96x8_sync.$mem2reg_rd$\RW$attack/cpu_trojan_on_baseline.v:890$65_DATA' using process `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+  created $dff cell `$procdff$27878' with positive edge clock.
+Creating register for signal `\data_path.\CCR_Result' using process `\data_path.$proc$attack/cpu_trojan_on_baseline.v:850$62'.
+  created $adff cell `$procdff$27879' with positive edge clock and negative level reset.
+Creating register for signal `\data_path.\B' using process `\data_path.$proc$attack/cpu_trojan_on_baseline.v:840$60'.
+  created $adff cell `$procdff$27880' with positive edge clock and negative level reset.
+Creating register for signal `\data_path.\A' using process `\data_path.$proc$attack/cpu_trojan_on_baseline.v:831$58'.
+  created $adff cell `$procdff$27881' with positive edge clock and negative level reset.
+Creating register for signal `\data_path.\PC' using process `\data_path.$proc$attack/cpu_trojan_on_baseline.v:820$55'.
+  created $adff cell `$procdff$27882' with positive edge clock and negative level reset.
+Creating register for signal `\data_path.\MAR' using process `\data_path.$proc$attack/cpu_trojan_on_baseline.v:810$53'.
+  created $adff cell `$procdff$27883' with positive edge clock and negative level reset.
+Creating register for signal `\data_path.\IR' using process `\data_path.$proc$attack/cpu_trojan_on_baseline.v:800$51'.
+  created $adff cell `$procdff$27884' with positive edge clock and negative level reset.
+Creating register for signal `\control_unit.\supervisor_mode' using process `\control_unit.$proc$attack/cpu_trojan_on_baseline.v:707$44'.
+  created $adff cell `$procdff$27885' with positive edge clock and negative level reset.
+Creating register for signal `\control_unit.\current_state' using process `\control_unit.$proc$attack/cpu_trojan_on_baseline.v:381$35'.
+  created $adff cell `$procdff$27886' with positive edge clock and negative level reset.
+Creating register for signal `\memory.\port_out_00' using process `\memory.$proc$attack/cpu_trojan_on_baseline.v:226$10'.
+  created $adff cell `$procdff$27887' with positive edge clock and negative level reset.
+Creating register for signal `\protection_check.\protection_fault' using process `\protection_check.$proc$attack/cpu_trojan_on_baseline.v:115$8'.
+  created $adff cell `$procdff$27888' with positive edge clock and negative level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 5 empty switches in `\trojan_trigger.$proc$attack/cpu_trojan_on_baseline.v:972$110'.
+Removing empty process `trojan_trigger.$proc$attack/cpu_trojan_on_baseline.v:972$110'.
+Removing empty process `rom_128x8_sync.$proc$attack/cpu_trojan_on_baseline.v:0$103'.
+Found and cleaned up 1 empty switch in `\rom_128x8_sync.$proc$attack/cpu_trojan_on_baseline.v:953$95'.
+Removing empty process `rom_128x8_sync.$proc$attack/cpu_trojan_on_baseline.v:953$95'.
+Found and cleaned up 1 empty switch in `\rom_128x8_sync.$proc$attack/cpu_trojan_on_baseline.v:944$91'.
+Removing empty process `rom_128x8_sync.$proc$attack/cpu_trojan_on_baseline.v:944$91'.
+Found and cleaned up 4 empty switches in `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+Removing empty process `rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:885$70'.
+Found and cleaned up 1 empty switch in `\rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:876$66'.
+Removing empty process `rw_96x8_sync.$proc$attack/cpu_trojan_on_baseline.v:876$66'.
+Found and cleaned up 1 empty switch in `\data_path.$proc$attack/cpu_trojan_on_baseline.v:850$62'.
+Removing empty process `data_path.$proc$attack/cpu_trojan_on_baseline.v:850$62'.
+Found and cleaned up 1 empty switch in `\data_path.$proc$attack/cpu_trojan_on_baseline.v:840$60'.
+Removing empty process `data_path.$proc$attack/cpu_trojan_on_baseline.v:840$60'.
+Found and cleaned up 1 empty switch in `\data_path.$proc$attack/cpu_trojan_on_baseline.v:831$58'.
+Removing empty process `data_path.$proc$attack/cpu_trojan_on_baseline.v:831$58'.
+Found and cleaned up 2 empty switches in `\data_path.$proc$attack/cpu_trojan_on_baseline.v:820$55'.
+Removing empty process `data_path.$proc$attack/cpu_trojan_on_baseline.v:820$55'.
+Found and cleaned up 1 empty switch in `\data_path.$proc$attack/cpu_trojan_on_baseline.v:810$53'.
+Removing empty process `data_path.$proc$attack/cpu_trojan_on_baseline.v:810$53'.
+Found and cleaned up 1 empty switch in `\data_path.$proc$attack/cpu_trojan_on_baseline.v:800$51'.
+Removing empty process `data_path.$proc$attack/cpu_trojan_on_baseline.v:800$51'.
+Found and cleaned up 1 empty switch in `\data_path.$proc$attack/cpu_trojan_on_baseline.v:785$50'.
+Removing empty process `data_path.$proc$attack/cpu_trojan_on_baseline.v:785$50'.
+Found and cleaned up 1 empty switch in `\data_path.$proc$attack/cpu_trojan_on_baseline.v:775$49'.
+Removing empty process `data_path.$proc$attack/cpu_trojan_on_baseline.v:775$49'.
+Removing empty process `data_path.$proc$attack/cpu_trojan_on_baseline.v:765$48'.
+Found and cleaned up 2 empty switches in `\control_unit.$proc$attack/cpu_trojan_on_baseline.v:707$44'.
+Removing empty process `control_unit.$proc$attack/cpu_trojan_on_baseline.v:707$44'.
+Found and cleaned up 1 empty switch in `\control_unit.$proc$attack/cpu_trojan_on_baseline.v:436$43'.
+Removing empty process `control_unit.$proc$attack/cpu_trojan_on_baseline.v:436$43'.
+Found and cleaned up 6 empty switches in `\control_unit.$proc$attack/cpu_trojan_on_baseline.v:392$37'.
+Removing empty process `control_unit.$proc$attack/cpu_trojan_on_baseline.v:392$37'.
+Removing empty process `control_unit.$proc$attack/cpu_trojan_on_baseline.v:381$35'.
+Found and cleaned up 3 empty switches in `\alu.$proc$attack/cpu_trojan_on_baseline.v:262$21'.
+Removing empty process `alu.$proc$attack/cpu_trojan_on_baseline.v:262$21'.
+Found and cleaned up 2 empty switches in `\memory.$proc$attack/cpu_trojan_on_baseline.v:241$14'.
+Removing empty process `memory.$proc$attack/cpu_trojan_on_baseline.v:241$14'.
+Found and cleaned up 1 empty switch in `\memory.$proc$attack/cpu_trojan_on_baseline.v:226$10'.
+Removing empty process `memory.$proc$attack/cpu_trojan_on_baseline.v:226$10'.
+Found and cleaned up 1 empty switch in `\protection_check.$proc$attack/cpu_trojan_on_baseline.v:115$8'.
+Removing empty process `protection_check.$proc$attack/cpu_trojan_on_baseline.v:115$8'.
+Cleaned up 37 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module trojan_trigger.
+<suppressed ~1 debug messages>
+Optimizing module rom_128x8_sync.
+Optimizing module rw_96x8_sync.
+<suppressed ~2 debug messages>
+Optimizing module data_path.
+<suppressed ~2 debug messages>
+Optimizing module control_unit.
+<suppressed ~2 debug messages>
+Optimizing module alu.
+<suppressed ~14 debug messages>
+Optimizing module memory.
+<suppressed ~10 debug messages>
+Optimizing module cpu.
+Optimizing module protection_check.
+Optimizing module top.
+
+4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \trojan_trigger..
+Finding unused cells or wires in module \rom_128x8_sync..
+Finding unused cells or wires in module \rw_96x8_sync..
+Finding unused cells or wires in module \data_path..
+Finding unused cells or wires in module \control_unit..
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \memory..
+Finding unused cells or wires in module \cpu..
+Finding unused cells or wires in module \protection_check..
+Finding unused cells or wires in module \top..
+Removed 24 unused cells and 1311 unused wires.
+<suppressed ~33 debug messages>
+
+5. Executing JSON backend.
+
+6. Executing Verilog backend.
+
+6.1. Executing BMUXMAP pass.
+
+6.2. Executing DEMUXMAP pass.
+Dumping module `\alu'.
+Dumping module `\control_unit'.
+Dumping module `\cpu'.
+Dumping module `\data_path'.
+Dumping module `\memory'.
+Dumping module `\protection_check'.
+Dumping module `\rom_128x8_sync'.
+Dumping module `\rw_96x8_sync'.
+Dumping module `\top'.
+Dumping module `\trojan_trigger'.
+
+7. Printing statistics.
+
+=== alu ===
+
+   Number of wires:                 26
+   Number of wire bits:             60
+   Number of public wires:          26
+   Number of public wire bits:      60
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 26
+     $add                            1
+     $logic_and                      4
+     $logic_not                      8
+     $logic_or                       1
+     $mux                            9
+     $not                            3
+
+=== control_unit ===
+
+   Number of wires:                 65
+   Number of wire bits:            247
+   Number of public wires:          65
+   Number of public wire bits:     247
+   Number of memories:               1
+   Number of memory bits:          960
+   Number of processes:              0
+   Number of cells:                 52
+     $adff                           2
+     $eq                            22
+     $logic_not                      2
+     $meminit                        1
+     $memrd_v2                       1
+     $mux                           23
+     $pmux                           1
+
+=== cpu ===
+
+   Number of wires:                 19
+   Number of wire bits:             54
+   Number of public wires:          19
+   Number of public wire bits:      54
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     control_unit                    1
+     data_path                       1
+
+=== data_path ===
+
+   Number of wires:                 40
+   Number of wire bits:            203
+   Number of public wires:          40
+   Number of public wire bits:     203
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 24
+     $add                            1
+     $adff                           6
+     $eq                             5
+     $logic_not                      2
+     $mux                            7
+     $pmux                           2
+     alu                             1
+
+=== memory ===
+
+   Number of wires:                 24
+   Number of wire bits:             80
+   Number of public wires:          24
+   Number of public wire bits:      80
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 19
+     $adff                           1
+     $and                            2
+     $dlatch                         1
+     $eq                             1
+     $ge                             2
+     $le                             2
+     $logic_and                      3
+     $mux                            2
+     $not                            3
+     rom_128x8_sync                  1
+     rw_96x8_sync                    1
+
+=== protection_check ===
+
+   Number of wires:                 13
+   Number of wire bits:             20
+   Number of public wires:          13
+   Number of public wire bits:      20
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  8
+     $adff                           1
+     $ge                             1
+     $logic_and                      3
+     $logic_not                      2
+     $mux                            1
+
+=== rom_128x8_sync ===
+
+   Number of wires:                  9
+   Number of wire bits:             37
+   Number of public wires:           9
+   Number of public wire bits:      37
+   Number of memories:               1
+   Number of memory bits:         1024
+   Number of processes:              0
+   Number of cells:                 13
+     $dff                            1
+     $ge                             1
+     $le                             1
+     $logic_and                      1
+     $meminit                        6
+     $memrd_v2                       1
+     $mux                            2
+
+=== rw_96x8_sync ===
+
+   Number of wires:               1362
+   Number of wire bits:           7697
+   Number of public wires:        1362
+   Number of public wire bits:    7697
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1358
+     $dff                          225
+     $eq                           446
+     $ge                             1
+     $le                             1
+     $logic_and                      3
+     $logic_not                      3
+     $mux                          678
+     $pmux                           1
+
+=== top ===
+
+   Number of wires:                 13
+   Number of wire bits:             41
+   Number of public wires:          13
+   Number of public wire bits:      41
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  5
+     $or                             1
+     cpu                             1
+     memory                          1
+     protection_check                1
+     trojan_trigger                  1
+
+=== trojan_trigger ===
+
+   Number of wires:                 21
+   Number of wire bits:             40
+   Number of public wires:          21
+   Number of public wire bits:      40
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 18
+     $adff                           2
+     $eq                             8
+     $logic_not                      1
+     $mux                            6
+     $pmux                           1
+
+=== design hierarchy ===
+
+   top                               1
+     cpu                             1
+       control_unit                  1
+       data_path                     1
+         alu                         1
+     memory                          1
+       rom_128x8_sync                1
+       rw_96x8_sync                  1
+     protection_check                1
+     trojan_trigger                  1
+
+   Number of wires:               1592
+   Number of wire bits:           8479
+   Number of public wires:        1592
+   Number of public wire bits:    8479
+   Number of memories:               2
+   Number of memory bits:         1984
+   Number of processes:              0
+   Number of cells:               1516
+     $add                            2
+     $adff                          12
+     $and                            2
+     $dff                          226
+     $dlatch                         1
+     $eq                           482
+     $ge                             5
+     $le                             4
+     $logic_and                     14
+     $logic_not                     18
+     $logic_or                       1
+     $meminit                        7
+     $memrd_v2                       2
+     $mux                          728
+     $not                            6
+     $or                             1
+     $pmux                           5
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: 61162f2ae1, CPU: user 2.82s system 0.02s, MEM: 45.89 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 76% 1x proc_mux (2 sec), 11% 2x read_verilog (0 sec), ...
