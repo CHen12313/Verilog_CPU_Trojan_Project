@@ -3,3 +3,4 @@ results/*.vvp
 *.vvp
 .DS_Store
 __pycache__/
+defence/build/
