@@ -40,53 +40,6 @@ SEQUENTIAL_CELL_TYPES = {"$dff", "$adff", "$dffe", "$adffe", "$sdff", "$dlatch",
 # Cells whose output bit i depends only on input bit i of each data input
 BITWISE_CELL_TYPES = {"$and", "$or", "$xor", "$xnor", "$not", "$mux", "$pos"}
 
-
-
-# --------------------------------------------------------------------------
-# Yosys JSON netlist: what you need to know
-# --------------------------------------------------------------------------
-# netlist = json.load(open(path))
-# netlist["modules"] is a dict:   module_name -> module_data
-#
-# module_data["attributes"].get("top")       -> truthy for the top module
-# module_data["netnames"]  is a dict:  wire_name -> {"bits": [12, 13, ...], "hide_name": 0 or 1}
-#     bits are INTEGER ids, unique inside that module only. bits[0] is bit 0 (LSB).
-#     A bit can also be the STRING "0", "1" or "x": a constant, never a signal.
-#     hide_name == 0 -> a name from the Verilog source (prefer these for reports).
-#     One bit id can appear under several names (e.g. a port and an alias).
-# module_data["cells"] is a dict:  cell_name -> cell_data
-#     cell_data["type"]             "$and", "$mux", "$eq", "$dff", ... or a MODULE NAME
-#                                   if the cell is a submodule instance (e.g. "cpu")
-#     cell_data["port_directions"]  port_name -> "input" | "output"
-#     cell_data["connections"]      port_name -> [bit ids]   (same order: LSB first)
-#
-# Common cell ports:   A, B (inputs)  Y (output)
-#   $mux:  A (when S=0), B (when S=1), S (select), Y
-#   $pmux: A (default), B (all cases concatenated, width = n_cases * width(Y)), S, Y
-#   $dff/$adff: CLK, D, Q (+ ARST)
-#
-# Example: loop over the cells of one module
-#   for cell_name, cell in netlist["modules"]["protection_check"]["cells"].items():
-#       print(cell_name, cell["type"], cell["connections"])
-
-
-# --------------------------------------------------------------------------
-# vcdvcd: what you need to know
-# --------------------------------------------------------------------------
-# vcd = VCDVCD("results/uci_clean.vcd")
-# vcd.references_to_ids   dict whose KEYS are the full signal names, e.g.
-#     "tb_uci_suite.DUT.CPU_1.CU_1.current_state[7:0]"   (vector: has [msb:lsb])
-#     "tb_uci_suite.DUT.supervisor_mode"                  (1-bit: no brackets)
-# signal = vcd["tb_uci_suite.DUT.supervisor_mode"]   (use the exact key)
-# signal[time]      -> value string at that time, e.g. "1", "0", "x", or "1011"
-#                      Vector strings are MSB first and LEADING ZEROS ARE DROPPED:
-#                      an 8-bit value 0x05 comes back as "101". Pad it:
-#                          value = value.zfill(width)
-#                      then bit i is  value[width - 1 - i]
-# signal.tv         -> list of (time, value) change events, useful for the clock:
-#                      falling edges are the times where the clock value is "0"
-
-
 def load_netlist(netlist_path) -> dict|None:
     """Return the Yosys JSON as a dict."""
     try:

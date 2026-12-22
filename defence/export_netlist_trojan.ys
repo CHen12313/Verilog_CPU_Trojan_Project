@@ -32,7 +32,7 @@
 # testbench's hierarchical references (DUT.CPU_1.CU_1.current_state ...).
 
 # 1: read the design under test (later: change this line to the attack/ file)
-read_verilog attack/cpu_trojan_on_baseline.v
+read_verilog attack/cpu_trojan.v
 
 # 2: set the top module and elaborate the hierarchy
 hierarchy -check -top top

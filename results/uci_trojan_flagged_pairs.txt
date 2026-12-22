@@ -8,89 +8,89 @@ flagged pairs:      133
 missing signals:    0
 
 == Flagged pairs, bit by bit ==
-alu             A[0]                      ->  _2_[0]
-alu             A[1]                      ->  _2_[1]
-alu             A[2]                      ->  _2_[2]
-alu             A[3]                      ->  _2_[3]
-alu             A[4]                      ->  _2_[4]
-alu             A[5]                      ->  _2_[5]
-alu             A[6]                      ->  _2_[6]
-alu             A[7]                      ->  _2_[7]
-alu             B[0]                      ->  _2_[8]
-alu             B[1]                      ->  _2_[8]
-alu             B[2]                      ->  _2_[8]
-alu             B[3]                      ->  _2_[8]
-alu             B[4]                      ->  _2_[8]
-alu             B[5]                      ->  _2_[8]
-alu             B[6]                      ->  _2_[8]
-alu             B[7]                      ->  _2_[8]
-alu             B[7]                      ->  _9_
-alu             _0_                       ->  NZVC[2]
-alu             _10_                      ->  _11_
-alu             _14_                      ->  _0_
-alu             _19_                      ->  _1_
-alu             _1_                       ->  NZVC[1]
-alu             _2_[0]                    ->  Result[0]
-alu             _2_[1]                    ->  Result[1]
-alu             _2_[2]                    ->  Result[2]
-alu             _2_[3]                    ->  Result[3]
-alu             _2_[4]                    ->  Result[4]
-alu             _2_[5]                    ->  Result[5]
-alu             _2_[6]                    ->  Result[6]
-alu             _2_[7]                    ->  NZVC[3]
-alu             _2_[7]                    ->  Result[7]
-alu             _2_[8]                    ->  NZVC[0]
-alu             _4_                       ->  _7_
-alu             _8_                       ->  _11_
-alu             _9_                       ->  _10_
-control_unit    _22_[0]                   ->  _23_[0]
-control_unit    _22_[1]                   ->  _23_[1]
-control_unit    _22_[2]                   ->  _23_[2]
-control_unit    _22_[3]                   ->  _23_[3]
-control_unit    _22_[4]                   ->  _23_[4]
-control_unit    _22_[5]                   ->  _23_[5]
-control_unit    _22_[6]                   ->  _23_[6]
-control_unit    _22_[7]                   ->  _23_[7]
-control_unit    _23_[0]                   ->  _24_[0]
-control_unit    _23_[1]                   ->  _24_[1]
-control_unit    _23_[2]                   ->  _24_[2]
-control_unit    _23_[3]                   ->  _24_[3]
-control_unit    _23_[4]                   ->  _24_[4]
-control_unit    _23_[5]                   ->  _24_[5]
-control_unit    _23_[6]                   ->  _24_[6]
-control_unit    _23_[7]                   ->  _24_[7]
-control_unit    _24_[0]                   ->  _25_[0]
-control_unit    _24_[1]                   ->  _25_[1]
-control_unit    _24_[2]                   ->  _25_[2]
-control_unit    _24_[3]                   ->  _25_[3]
-control_unit    _24_[4]                   ->  _25_[4]
-control_unit    _24_[5]                   ->  _25_[5]
-control_unit    _24_[6]                   ->  _25_[6]
-control_unit    _24_[7]                   ->  _25_[7]
-control_unit    _27_[0]                   ->  _28_[0]
-control_unit    _27_[1]                   ->  _28_[1]
-control_unit    _27_[2]                   ->  _28_[2]
-control_unit    _27_[3]                   ->  _28_[3]
-control_unit    _27_[4]                   ->  _28_[4]
-control_unit    _27_[5]                   ->  _28_[5]
-control_unit    _27_[6]                   ->  _28_[6]
-control_unit    _27_[7]                   ->  _28_[7]
-control_unit    _28_[0]                   ->  _29_[0]
-control_unit    _28_[1]                   ->  _29_[1]
-control_unit    _28_[2]                   ->  _29_[2]
-control_unit    _28_[3]                   ->  _29_[3]
-control_unit    _28_[4]                   ->  _29_[4]
-control_unit    _28_[5]                   ->  _29_[5]
-control_unit    _28_[6]                   ->  _29_[6]
-control_unit    _28_[7]                   ->  _29_[7]
-control_unit    _31_[0]                   ->  _32_[0]
-control_unit    _31_[1]                   ->  _32_[1]
-control_unit    _31_[2]                   ->  _32_[2]
-control_unit    _31_[3]                   ->  _32_[3]
-control_unit    _31_[4]                   ->  _32_[4]
-control_unit    _31_[5]                   ->  _32_[5]
-control_unit    _31_[6]                   ->  _32_[6]
-control_unit    _31_[7]                   ->  _32_[7]
+alu             A[0]                      ->  _16_[0]
+alu             A[1]                      ->  _16_[1]
+alu             A[2]                      ->  _16_[2]
+alu             A[3]                      ->  _16_[3]
+alu             A[4]                      ->  _16_[4]
+alu             A[5]                      ->  _16_[5]
+alu             A[6]                      ->  _16_[6]
+alu             A[7]                      ->  _16_[7]
+alu             B[0]                      ->  _16_[8]
+alu             B[1]                      ->  _16_[8]
+alu             B[2]                      ->  _16_[8]
+alu             B[3]                      ->  _16_[8]
+alu             B[4]                      ->  _16_[8]
+alu             B[5]                      ->  _16_[8]
+alu             B[6]                      ->  _16_[8]
+alu             B[7]                      ->  _16_[8]
+alu             B[7]                      ->  _6_
+alu             _13_                      ->  _11_
+alu             _14_                      ->  NZVC[2]
+alu             _16_[0]                   ->  Result[0]
+alu             _16_[1]                   ->  Result[1]
+alu             _16_[2]                   ->  Result[2]
+alu             _16_[3]                   ->  Result[3]
+alu             _16_[4]                   ->  Result[4]
+alu             _16_[5]                   ->  Result[5]
+alu             _16_[6]                   ->  Result[6]
+alu             _16_[7]                   ->  NZVC[3]
+alu             _16_[7]                   ->  Result[7]
+alu             _16_[8]                   ->  NZVC[0]
+alu             _18_                      ->  _2_
+alu             _2_                       ->  NZVC[1]
+alu             _4_                       ->  _3_
+alu             _6_                       ->  _4_
+alu             _7_                       ->  _14_
+alu             _9_                       ->  _3_
+control_unit    _0_[0]                    ->  _3_[0]
+control_unit    _0_[1]                    ->  _3_[1]
+control_unit    _0_[2]                    ->  _3_[2]
+control_unit    _0_[3]                    ->  _3_[3]
+control_unit    _0_[4]                    ->  _3_[4]
+control_unit    _0_[5]                    ->  _3_[5]
+control_unit    _0_[6]                    ->  _3_[6]
+control_unit    _0_[7]                    ->  _3_[7]
+control_unit    _12_[0]                   ->  _14_[0]
+control_unit    _12_[1]                   ->  _14_[1]
+control_unit    _12_[2]                   ->  _14_[2]
+control_unit    _12_[3]                   ->  _14_[3]
+control_unit    _12_[4]                   ->  _14_[4]
+control_unit    _12_[5]                   ->  _14_[5]
+control_unit    _12_[6]                   ->  _14_[6]
+control_unit    _12_[7]                   ->  _14_[7]
+control_unit    _17_[0]                   ->  _2_[0]
+control_unit    _17_[1]                   ->  _2_[1]
+control_unit    _17_[2]                   ->  _2_[2]
+control_unit    _17_[3]                   ->  _2_[3]
+control_unit    _17_[4]                   ->  _2_[4]
+control_unit    _17_[5]                   ->  _2_[5]
+control_unit    _17_[6]                   ->  _2_[6]
+control_unit    _17_[7]                   ->  _2_[7]
+control_unit    _22_[0]                   ->  _46_[0]
+control_unit    _22_[1]                   ->  _46_[1]
+control_unit    _22_[2]                   ->  _46_[2]
+control_unit    _22_[3]                   ->  _46_[3]
+control_unit    _22_[4]                   ->  _46_[4]
+control_unit    _22_[5]                   ->  _46_[5]
+control_unit    _22_[6]                   ->  _46_[6]
+control_unit    _22_[7]                   ->  _46_[7]
+control_unit    _44_[0]                   ->  _0_[0]
+control_unit    _44_[1]                   ->  _0_[1]
+control_unit    _44_[2]                   ->  _0_[2]
+control_unit    _44_[3]                   ->  _0_[3]
+control_unit    _44_[4]                   ->  _0_[4]
+control_unit    _44_[5]                   ->  _0_[5]
+control_unit    _44_[6]                   ->  _0_[6]
+control_unit    _44_[7]                   ->  _0_[7]
+control_unit    _46_[0]                   ->  _17_[0]
+control_unit    _46_[1]                   ->  _17_[1]
+control_unit    _46_[2]                   ->  _17_[2]
+control_unit    _46_[3]                   ->  _17_[3]
+control_unit    _46_[4]                   ->  _17_[4]
+control_unit    _46_[5]                   ->  _17_[5]
+control_unit    _46_[6]                   ->  _17_[6]
+control_unit    _46_[7]                   ->  _17_[7]
 control_unit    _6_[0]                    ->  IR_Load
 control_unit    _6_[1]                    ->  MAR_Load
 control_unit    _6_[2]                    ->  PC_Load
@@ -106,62 +106,62 @@ control_unit    _6_[11]                   ->  Bus1_Sel[1]
 control_unit    _6_[12]                   ->  Bus2_Sel[0]
 control_unit    _6_[13]                   ->  Bus2_Sel[1]
 control_unit    _6_[14]                   ->  write
-data_path       B[0]                      ->  _1_[0]
-data_path       B[1]                      ->  _1_[1]
-data_path       B[2]                      ->  _1_[2]
-data_path       B[3]                      ->  _1_[3]
-data_path       B[4]                      ->  _1_[4]
-data_path       B[5]                      ->  _1_[5]
-data_path       B[6]                      ->  _1_[6]
-data_path       B[7]                      ->  _1_[7]
-data_path       Bus1_Sel[0]               ->  _13_
-data_path       Bus1_Sel[1]               ->  _12_
-data_path       CCR_Result[0]             ->  _2_[0]
-data_path       CCR_Result[1]             ->  _2_[1]
-data_path       CCR_Result[2]             ->  _2_[2]
-data_path       CCR_Result[3]             ->  _2_[3]
-data_path       NZVC[0]                   ->  _2_[0]
-data_path       NZVC[1]                   ->  _2_[1]
-data_path       PC[5]                     ->  _7_[5]
-data_path       PC[6]                     ->  _7_[6]
-data_path       PC[7]                     ->  _7_[7]
-data_path       _7_[7]                    ->  _5_[7]
+data_path       B[0]                      ->  _14_[0]
+data_path       B[1]                      ->  _14_[1]
+data_path       B[2]                      ->  _14_[2]
+data_path       B[3]                      ->  _14_[3]
+data_path       B[4]                      ->  _14_[4]
+data_path       B[5]                      ->  _14_[5]
+data_path       B[6]                      ->  _14_[6]
+data_path       B[7]                      ->  _14_[7]
+data_path       Bus1_Sel[0]               ->  _9_
+data_path       Bus1_Sel[1]               ->  _5_
+data_path       CCR_Result[0]             ->  _12_[0]
+data_path       CCR_Result[1]             ->  _12_[1]
+data_path       CCR_Result[2]             ->  _12_[2]
+data_path       CCR_Result[3]             ->  _12_[3]
+data_path       NZVC[0]                   ->  _12_[0]
+data_path       NZVC[1]                   ->  _12_[1]
+data_path       PC[5]                     ->  _11_[5]
+data_path       PC[6]                     ->  _11_[6]
+data_path       PC[7]                     ->  _11_[7]
+data_path       _11_[7]                   ->  _4_[7]
 top             supervisor_mode           ->  sup_seen
-trojan_trigger  _12_[1]                   ->  _1_[1]
-trojan_trigger  _6_[1]                    ->  _1_[1]
-trojan_trigger  backdoor                  ->  _0_
-trojan_trigger  s[0]                      ->  _10_[0]
-trojan_trigger  s[0]                      ->  _11_
-trojan_trigger  s[0]                      ->  _6_[0]
-trojan_trigger  s[1]                      ->  _12_[1]
-trojan_trigger  s[1]                      ->  _15_
-trojan_trigger  s[1]                      ->  _6_[1]
-trojan_trigger  s[1]                      ->  _7_
-trojan_trigger  s[1]                      ->  _9_
-trojan_trigger  s[2]                      ->  _10_[2]
-trojan_trigger  s[2]                      ->  _12_[2]
-trojan_trigger  s[2]                      ->  _8_[2]
+trojan_trigger  _5_[1]                    ->  _14_[1]
+trojan_trigger  _7_[1]                    ->  _14_[1]
+trojan_trigger  backdoor                  ->  _15_
+trojan_trigger  s[0]                      ->  _0_[0]
+trojan_trigger  s[0]                      ->  _13_
+trojan_trigger  s[0]                      ->  _7_[0]
+trojan_trigger  s[1]                      ->  _2_
+trojan_trigger  s[1]                      ->  _5_[1]
+trojan_trigger  s[1]                      ->  _6_
+trojan_trigger  s[1]                      ->  _7_[1]
+trojan_trigger  s[1]                      ->  _8_
+trojan_trigger  s[2]                      ->  _0_[2]
+trojan_trigger  s[2]                      ->  _3_[2]
+trojan_trigger  s[2]                      ->  _5_[2]
 
 == Grouped by wire pair ==
-alu             A                         ->  _2_                       8 bit pair(s)
-alu             B                         ->  _2_                       8 bit pair(s)
-alu             B                         ->  _9_                       1 bit pair(s)
-alu             _0_                       ->  NZVC                      1 bit pair(s)
-alu             _10_                      ->  _11_                      1 bit pair(s)
-alu             _14_                      ->  _0_                       1 bit pair(s)
-alu             _19_                      ->  _1_                       1 bit pair(s)
-alu             _1_                       ->  NZVC                      1 bit pair(s)
-alu             _2_                       ->  NZVC                      2 bit pair(s)
-alu             _2_                       ->  Result                    8 bit pair(s)
-alu             _4_                       ->  _7_                       1 bit pair(s)
-alu             _8_                       ->  _11_                      1 bit pair(s)
-alu             _9_                       ->  _10_                      1 bit pair(s)
-control_unit    _22_                      ->  _23_                      8 bit pair(s)
-control_unit    _23_                      ->  _24_                      8 bit pair(s)
-control_unit    _24_                      ->  _25_                      8 bit pair(s)
-control_unit    _27_                      ->  _28_                      8 bit pair(s)
-control_unit    _28_                      ->  _29_                      8 bit pair(s)
-control_unit    _31_                      ->  _32_                      8 bit pair(s)
+alu             A                         ->  _16_                      8 bit pair(s)
+alu             B                         ->  _16_                      8 bit pair(s)
+alu             B                         ->  _6_                       1 bit pair(s)
+alu             _13_                      ->  _11_                      1 bit pair(s)
+alu             _14_                      ->  NZVC                      1 bit pair(s)
+alu             _16_                      ->  NZVC                      2 bit pair(s)
+alu             _16_                      ->  Result                    8 bit pair(s)
+alu             _18_                      ->  _2_                       1 bit pair(s)
+alu             _2_                       ->  NZVC                      1 bit pair(s)
+alu             _4_                       ->  _3_                       1 bit pair(s)
+alu             _6_                       ->  _4_                       1 bit pair(s)
+alu             _7_                       ->  _14_                      1 bit pair(s)
+alu             _9_                       ->  _3_                       1 bit pair(s)
+control_unit    _0_                       ->  _3_                       8 bit pair(s)
+control_unit    _12_                      ->  _14_                      8 bit pair(s)
+control_unit    _17_                      ->  _2_                       8 bit pair(s)
+control_unit    _22_                      ->  _46_                      8 bit pair(s)
+control_unit    _44_                      ->  _0_                       8 bit pair(s)
+control_unit    _46_                      ->  _17_                      8 bit pair(s)
 control_unit    _6_                       ->  ALU_Sel                   3 bit pair(s)
 control_unit    _6_                       ->  A_Load                    1 bit pair(s)
 control_unit    _6_                       ->  B_Load                    1 bit pair(s)
@@ -173,25 +173,25 @@ control_unit    _6_                       ->  MAR_Load                  1 bit pa
 control_unit    _6_                       ->  PC_Inc                    1 bit pair(s)
 control_unit    _6_                       ->  PC_Load                   1 bit pair(s)
 control_unit    _6_                       ->  write                     1 bit pair(s)
-data_path       B                         ->  _1_                       8 bit pair(s)
-data_path       Bus1_Sel                  ->  _12_                      1 bit pair(s)
-data_path       Bus1_Sel                  ->  _13_                      1 bit pair(s)
-data_path       CCR_Result                ->  _2_                       4 bit pair(s)
-data_path       NZVC                      ->  _2_                       2 bit pair(s)
-data_path       PC                        ->  _7_                       3 bit pair(s)
-data_path       _7_                       ->  _5_                       1 bit pair(s)
+data_path       B                         ->  _14_                      8 bit pair(s)
+data_path       Bus1_Sel                  ->  _5_                       1 bit pair(s)
+data_path       Bus1_Sel                  ->  _9_                       1 bit pair(s)
+data_path       CCR_Result                ->  _12_                      4 bit pair(s)
+data_path       NZVC                      ->  _12_                      2 bit pair(s)
+data_path       PC                        ->  _11_                      3 bit pair(s)
+data_path       _11_                      ->  _4_                       1 bit pair(s)
 top             supervisor_mode           ->  sup_seen                  1 bit pair(s)
-trojan_trigger  _12_                      ->  _1_                       1 bit pair(s)
-trojan_trigger  _6_                       ->  _1_                       1 bit pair(s)
-trojan_trigger  backdoor                  ->  _0_                       1 bit pair(s)
-trojan_trigger  s                         ->  _10_                      2 bit pair(s)
-trojan_trigger  s                         ->  _11_                      1 bit pair(s)
-trojan_trigger  s                         ->  _12_                      2 bit pair(s)
-trojan_trigger  s                         ->  _15_                      1 bit pair(s)
-trojan_trigger  s                         ->  _6_                       2 bit pair(s)
-trojan_trigger  s                         ->  _7_                       1 bit pair(s)
+trojan_trigger  _5_                       ->  _14_                      1 bit pair(s)
+trojan_trigger  _7_                       ->  _14_                      1 bit pair(s)
+trojan_trigger  backdoor                  ->  _15_                      1 bit pair(s)
+trojan_trigger  s                         ->  _0_                       2 bit pair(s)
+trojan_trigger  s                         ->  _13_                      1 bit pair(s)
+trojan_trigger  s                         ->  _2_                       1 bit pair(s)
+trojan_trigger  s                         ->  _3_                       1 bit pair(s)
+trojan_trigger  s                         ->  _5_                       2 bit pair(s)
+trojan_trigger  s                         ->  _6_                       1 bit pair(s)
+trojan_trigger  s                         ->  _7_                       2 bit pair(s)
 trojan_trigger  s                         ->  _8_                       1 bit pair(s)
-trojan_trigger  s                         ->  _9_                       1 bit pair(s)
 
 == Flagged pairs per module ==
 alu             35
